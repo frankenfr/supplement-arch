@@ -117,6 +117,7 @@ The scripts don't install these. Add the ones you want to `packages.conf`.
 | `7zip` | creating most archive types with yazi's compress plugin |
 | `vlc-plugin-ffmpeg` | H.264 and H.265 playback in VLC |
 | `git-delta` | nicer git diffs, after enabling `pager = delta` in `.gitconfig` |
+| `bind` | the `mydig2` DNS lookup function in the fish config (provides `dig`) |
 | `docker` | the docker helper functions in the fish config |
 
 ## Verifying the setup
