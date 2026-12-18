@@ -27,7 +27,7 @@ while [[ "$#" -gt 0 ]]; do
 done
 
 # Clear screen and show logo
-clear
+clear 2>/dev/null || true
 print_logo
 
 # Exit on any error
