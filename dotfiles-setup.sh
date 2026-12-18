@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPO_URL="https://github.com/frankenfr/dotfiles"
 REPO_DIR="$HOME/dotfiles"
-PACKAGES=(fish git nvim tmux gnupg fontconfig ghostty starship yazi zsh )   # only what exists in your repo
+PACKAGES=(fish git nvim tmux gnupg fontconfig ghostty alacritty starship yazi asciinema)   # only what exists in your repo
 
 command -v stow &>/dev/null || { echo "Install stow first"; exit 1; }
 
@@ -18,10 +18,16 @@ chmod 700 "$HOME/.gnupg"
 backup_conflicts() {
   local pkg="$1"
   local backup="$HOME/dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
-  local f rel target
+  local f rel target repo
+  repo="$(realpath "$REPO_DIR")"
   while IFS= read -r f; do
     rel="${f#./}"
     target="$HOME/$rel"
+    # Skip files that are already part of the repo, reached through a linked
+    # directory. Moving those would take them out of the repo itself.
+    if [ -e "$target" ] && [[ "$(realpath "$target")" == "$repo"/* ]]; then
+      continue
+    fi
     if [ -e "$target" ] && [ ! -L "$target" ]; then
       mkdir -p "$backup/$(dirname "$rel")"
       mv "$target" "$backup/$rel"

@@ -7,11 +7,15 @@ is_installed() {
   pacman -Qi "$1" &> /dev/null
 }
 
-# Function to check if a package is installed
+# Function to check if a package group is installed
 is_group_installed() {
   pacman -Qg "$1" &> /dev/null
 }
 
+# Function to check if a service is a display manager (only one can be enabled)
+is_display_manager() {
+  [[ "$(systemctl cat "$1" 2> /dev/null)" == *"Alias=display-manager.service"* ]]
+}
 
 # Function to install packages if not already installed
 install_packages() {

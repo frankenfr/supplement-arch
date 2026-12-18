@@ -98,7 +98,7 @@ else
   echo "Installing desktop environment..."
   install_packages "${DESKTOP[@]}"
   
-  echo "Installing desktop environment..."
+  echo "Installing office packages..."
   install_packages "${OFFICE[@]}"
   
   echo "Installing media packages..."
@@ -110,18 +110,21 @@ else
   # Enable services
   echo "Configuring services..."
   for service in "${SERVICES[@]}"; do
-    if ! systemctl is-enabled "$service" &> /dev/null; then
+    if ! systemctl cat "$service" &> /dev/null; then
+      echo "$service is not installed, skipping"
+    elif systemctl is-enabled "$service" &> /dev/null; then
+      echo "$service is already enabled"
+    elif is_display_manager "$service" && [[ -L /etc/systemd/system/display-manager.service ]]; then
+      echo "Another display manager is already enabled, skipping $service"
+    else
       echo "Enabling $service..."
       sudo systemctl enable "$service"
-    else
-      echo "$service is already enabled"
     fi
   done
   
-  # Install flatpaks 
-   echo "Installing flatpaks..."
-   bash "$SCRIPT_DIR/install-flatpaks.sh" || echo "WARNING: flatpaks failed, continuing"
-
+  # Install flatpaks
+  echo "Installing flatpaks..."
+  bash "$SCRIPT_DIR/install-flatpaks.sh" || echo "WARNING: flatpaks failed, continuing"
 fi
 
 echo -e '\e[33mSetup complete! You may want to reboot your system.\e[0m'

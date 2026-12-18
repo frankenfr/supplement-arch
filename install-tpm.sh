@@ -17,17 +17,18 @@ else
   git clone https://github.com/tmux-plugins/tpm "$TPM_DIR"
 fi
 
+if [ ! -f "$HOME/.tmux.conf" ]; then
+  echo "$HOME/.tmux.conf not found, run ./dotfiles-setup.sh first."
+  exit 1
+fi
+
+# TPM reads this from the tmux server. Set it for a new server and for one that
+# was started before the dotfiles were linked.
+export TMUX_PLUGIN_MANAGER_PATH="$HOME/.tmux/plugins/"
+tmux set-environment -g TMUX_PLUGIN_MANAGER_PATH "$TMUX_PLUGIN_MANAGER_PATH" 2>/dev/null || true
+
 echo "Installing tmux plugins..."
 "$TPM_DIR/bin/install_plugins"
 
 echo -e "\e[33mTPM and plugins installed successfully!\e[0m"
-
-tmux new-session -d -s tpm_install_session
-
-# I use C-space as my prefix for tmux. if you don't have that. change this line
-tmux send-keys -t tpm_install_session C-space "I" C-m
-
-tmux attach -t tpm_install_session
-
-exit 0
-
+echo "If tmux is already running, reload it with: tmux source-file ~/.tmux.conf"
