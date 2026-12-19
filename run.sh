@@ -84,6 +84,9 @@ if [[ "$DEV_ONLY" == true ]]; then
   
   echo "Installing development tools..."
   install_packages "${DEV_TOOLS[@]}"
+  
+  echo "Installing network tools..."
+  install_packages "${NETWORK_TOOLS[@]}"
 else
   # Install all packages
   echo "Installing system utilities..."
@@ -91,6 +94,9 @@ else
   
   echo "Installing development tools..."
   install_packages "${DEV_TOOLS[@]}"
+  
+  echo "Installing network tools..."
+  install_packages "${NETWORK_TOOLS[@]}"
   
   echo "Installing system maintenance tools..."
   install_packages "${MAINTENANCE[@]}"

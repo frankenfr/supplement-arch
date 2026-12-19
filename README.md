@@ -17,6 +17,7 @@ Tested on a fresh install of:
 | Shell and terminal | fish, starship, ghostty, alacritty, tmux (with TPM), zoxide, fzf |
 | Editor | Neovim with lazy.nvim, tree-sitter-cli, ripgrep, fd |
 | CLI tools | bat, eza, yazi, lazygit, btop, jq, asciinema, gitleaks, uv, nodejs/npm |
+| Network tools | nmap, openbsd-netcat, traceroute, iperf3, OpenVPN (with NetworkManager support), wireguard-tools |
 | Desktop | KDE helpers (`kio-admin`, `partitionmanager`), VLC, Noto and JetBrains Mono Nerd fonts |
 | Flatpaks | Spotify, Discord, Google Chrome (user-level install) |
 | Dotfiles | [frankenfr/dotfiles](https://github.com/frankenfr/dotfiles), linked with GNU Stow |
@@ -59,7 +60,7 @@ chsh -s /usr/bin/fish
 
 ### Development-only install
 
-To install only the system utilities and development tools (no desktop packages, media, fonts, services or flatpaks):
+To install only the system utilities, development tools and network tools (no desktop packages, media, fonts, services or flatpaks):
 
 ```bash
 ./run.sh --dev-only
@@ -71,7 +72,7 @@ To install only the system utilities and development tools (no desktop packages,
 |--------|---------|
 | `run.sh` | Main entry point. Updates the system, installs `yay`, installs every package group from `packages.conf`, enables services and installs flatpaks. |
 | `utils.sh` | Helper functions. `install_packages` validates package names, skips what is already installed and installs the rest through `yay`. |
-| `packages.conf` | Package groups (`SYSTEM_UTILS`, `DEV_TOOLS`, `DESKTOP`, `MEDIA`, `FONTS`, ...) and the `SERVICES` to enable. Edit this file to customise the setup. |
+| `packages.conf` | Package groups (`SYSTEM_UTILS`, `DEV_TOOLS`, `NETWORK_TOOLS`, `DESKTOP`, `MEDIA`, `FONTS`, ...) and the `SERVICES` to enable. Edit this file to customise the setup. |
 | `install-flatpaks.sh` | Adds the Flathub remote and installs the apps in `FLATPAKS`. Safe to re-run. |
 | `dotfiles-setup.sh` | Clones the dotfiles repo to `~/dotfiles`, backs up conflicting files and links each package with `stow --no-folding`. |
 | `install-tpm.sh` | Installs the Tmux Plugin Manager and the plugins listed in your `tmux.conf`. Does not depend on your prefix key. |
