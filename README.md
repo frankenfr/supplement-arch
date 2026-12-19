@@ -17,7 +17,7 @@ Tested on a fresh install of:
 | Shell and terminal | fish, starship, ghostty, alacritty, tmux (with TPM), zoxide, fzf |
 | Editor | Neovim with lazy.nvim, tree-sitter-cli, ripgrep, fd |
 | CLI tools | bat, eza, yazi, lazygit, btop, jq, asciinema, gitleaks, uv, nodejs/npm |
-| Network tools | nmap, openbsd-netcat, traceroute, iperf3, OpenVPN (with NetworkManager support), wireguard-tools |
+| Network tools | nmap, tcpdump, openbsd-netcat, traceroute, iperf3, OpenVPN (with NetworkManager support), wireguard-tools |
 | Desktop | KDE helpers (`kio-admin`, `partitionmanager`), VLC, Noto and JetBrains Mono Nerd fonts |
 | Flatpaks | Spotify, Discord, Google Chrome (user-level install) |
 | Dotfiles | [frankenfr/dotfiles](https://github.com/frankenfr/dotfiles), linked with GNU Stow |
