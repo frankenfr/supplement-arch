@@ -157,4 +157,4 @@ Based on [Typecraft's Crucible](https://github.com/typecraft-dev/crucible), modi
 
 ## License
 
-No license has been chosen yet. This is a derived work of Crucible, which does not include a license file.
+[MIT](LICENSE). The parts based on Crucible are published under MIT with permission from Typecraft, given on his Discord server on 19 December 2026.
