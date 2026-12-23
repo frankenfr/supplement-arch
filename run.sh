@@ -17,14 +17,62 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
+# Where your dotfiles repo lives (override with: DOTFILES_DIR=/path ./run.sh)
+DOTFILES_DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
+
 # Parse command line arguments
 DEV_ONLY=false
+SKIP_DOTFILES=false
 while [[ "$#" -gt 0 ]]; do
   case $1 in
     --dev-only) DEV_ONLY=true; shift ;;
+    --no-dotfiles) SKIP_DOTFILES=true; shift ;;
     *) echo "Unknown parameter: $1"; exit 1 ;;
   esac
 done
+
+# Link every package folder in $DOTFILES_DIR into $HOME with stow.
+# Existing real files that would block stow are moved to a backup folder first.
+link_dotfiles() {
+  if [[ ! -d "$DOTFILES_DIR" ]]; then
+    echo "No dotfiles found at $DOTFILES_DIR, skipping"
+    return 0
+  fi
+  if ! command -v stow &> /dev/null; then
+    echo "WARNING: stow is not installed, skipping dotfiles"
+    return 0
+  fi
+
+  local backup_dir="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
+  local pkg_path pkg file rel target
+  local backed_up=0
+
+  for pkg_path in "$DOTFILES_DIR"/*/; do
+    pkg="$(basename "$pkg_path")"
+
+    # Move real files out of the way (symlinks already managed by stow are left alone)
+    while IFS= read -r -d '' file; do
+      rel="${file#"$pkg_path"}"
+      target="$HOME/$rel"
+      if [[ -e "$target" && ! -L "$target" ]]; then
+        mkdir -p "$backup_dir/$(dirname "$rel")"
+        mv "$target" "$backup_dir/$rel"
+        echo "Backed up ~/$rel"
+        backed_up=$((backed_up + 1))
+      fi
+    done < <(find "$pkg_path" \( -type f -o -type l \) -print0)
+
+    if stow --dir="$DOTFILES_DIR" --target="$HOME" --restow "$pkg"; then
+      echo "Linked $pkg"
+    else
+      echo "WARNING: could not link $pkg, continuing"
+    fi
+  done
+
+  if (( backed_up > 0 )); then
+    echo "Your previous files are saved in $backup_dir"
+  fi
+}
 
 # Clear screen and show logo
 clear 2>/dev/null || true
@@ -141,6 +189,14 @@ else
   # Install flatpaks
   echo "Installing flatpaks..."
   bash "$SCRIPT_DIR/install-flatpaks.sh" || echo "WARNING: flatpaks failed, continuing"
+fi
+
+# Link dotfiles (both modes)
+if [[ "$SKIP_DOTFILES" == true ]]; then
+  echo "Skipping dotfiles (--no-dotfiles)"
+else
+  echo "Linking dotfiles from $DOTFILES_DIR..."
+  link_dotfiles
 fi
 
 echo -e '\e[33mSetup complete! You may want to reboot your system.\e[0m'

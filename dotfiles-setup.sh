@@ -3,8 +3,7 @@ set -euo pipefail
 
 REPO_URL="https://github.com/frankenfr/dotfiles"
 REPO_DIR="$HOME/dotfiles"
-PACKAGES=(fish git nvim tmux gnupg fontconfig ghostty alacritty starship yazi asciinema)   # only what exists in your repo
-
+PACKAGES=(fish zsh git nvim tmux gnupg fontconfig ghostty alacritty starship yazi asciinema)
 command -v stow &>/dev/null || { echo "Install stow first"; exit 1; }
 
 [ -d "$REPO_DIR" ] || git clone "$REPO_URL" "$REPO_DIR"
