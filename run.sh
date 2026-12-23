@@ -77,27 +77,37 @@ else
 fi
 
 # Install packages by category
+# Groups installed in both modes (--dev-only and full)
+install_dev_groups() {
+  echo "Installing base system tools..."
+  install_packages "${BASE[@]}"
+
+  echo "Installing shells and prompt..."
+  install_packages "${SHELLS[@]}"
+
+  echo "Installing terminals..."
+  install_packages "${TERMINALS[@]}"
+
+  echo "Installing command-line tools..."
+  install_packages "${CLI_TOOLS[@]}"
+
+  echo "Installing development tools..."
+  install_packages "${DEV_TOOLS[@]}"
+
+  echo "Installing security tools..."
+  install_packages "${SECURITY[@]}"
+
+  echo "Installing network tools..."
+  install_packages "${NETWORK_TOOLS[@]}"
+}
+
 if [[ "$DEV_ONLY" == true ]]; then
   # Only install essential development packages
-  echo "Installing system utilities..."
-  install_packages "${SYSTEM_UTILS[@]}"
-  
-  echo "Installing development tools..."
-  install_packages "${DEV_TOOLS[@]}"
-  
-  echo "Installing network tools..."
-  install_packages "${NETWORK_TOOLS[@]}"
+  install_dev_groups
 else
   # Install all packages
-  echo "Installing system utilities..."
-  install_packages "${SYSTEM_UTILS[@]}"
-  
-  echo "Installing development tools..."
-  install_packages "${DEV_TOOLS[@]}"
-  
-  echo "Installing network tools..."
-  install_packages "${NETWORK_TOOLS[@]}"
-  
+  install_dev_groups
+
   echo "Installing system maintenance tools..."
   install_packages "${MAINTENANCE[@]}"
   
