@@ -65,6 +65,18 @@ To install only the system utilities, development tools and network tools (no de
 ```bash
 ./run.sh --dev-only
 ```
+## Demo
+
+Fresh CachyOS VM, running `run.sh`:
+
+[![run.sh installing packages and flatpaks](docs/demo/supplement-arch-install.gif)](https://asciinema.org/a/4xvFLGhDExtEVBdr)
+
+Then `dotfiles-setup.sh` and `install-tpm.sh`:
+
+[![dotfiles-setup.sh linking the dotfiles with stow](docs/demo/supplement-arch-dotfiles.gif)](https://asciinema.org/a/ivgsnHTGIDGDHdVU)
+
+*Click an animation to open the interactive player.* The recordings are also in `docs/demo/` as `.cast` files, for example: `asciinema play docs/demo/supplement-arch-install.cast`
+
 
 ## What each script does
 
