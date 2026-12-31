@@ -16,7 +16,7 @@ Tested on a fresh install of:
 | Package manager | `yay` (AUR helper), installed automatically if missing |
 | Shell and terminal | fish, starship, ghostty, alacritty, tmux (with TPM), zoxide, fzf |
 | Editor | Neovim with lazy.nvim, tree-sitter-cli, ripgrep, fd |
-| CLI tools | bat, eza, yazi, lazygit, btop, jq, asciinema, gitleaks, uv, nodejs/npm |
+| CLI tools | bat, eza, yazi, lazygit, btop, jq, asciinema, gitleaks, github-cli, uv, nodejs/npm |
 | Network tools | nmap, tcpdump, openbsd-netcat, traceroute, iperf3, OpenVPN (with NetworkManager support), wireguard-tools |
 | Desktop | KDE helpers (`kio-admin`, `partitionmanager`), VLC, Noto and JetBrains Mono Nerd fonts |
 | Flatpaks | Spotify, Discord, Google Chrome (user-level install) |
@@ -48,6 +48,13 @@ Then start a fresh fish session and open Neovim once:
 ```bash
 exec fish
 nvim    # wait until Lazy finishes, quit, then start again
+```
+
+Optionally log in to GitHub and install the GitHub CLI extensions ([gh-secure](https://github.com/GitHubSecurityLab/gh-secure)):
+
+```bash
+gh auth login --hostname github.com --git-protocol ssh --skip-ssh-key --web
+./install-gh-extensions.sh
 ```
 
 Optionally make fish your login shell:
@@ -88,6 +95,7 @@ Then `dotfiles-setup.sh` and `install-tpm.sh`:
 | `install-flatpaks.sh` | Adds the Flathub remote and installs the apps in `FLATPAKS`. Safe to re-run. |
 | `dotfiles-setup.sh` | Clones the dotfiles repo to `~/dotfiles`, backs up conflicting files and links each package with `stow --no-folding`. |
 | `install-tpm.sh` | Installs the Tmux Plugin Manager and the plugins listed in your `tmux.conf`. Does not depend on your prefix key. |
+| `install-gh-extensions.sh` | Installs the GitHub CLI extensions listed in `EXTENSIONS`. Needs `gh auth login` first. Safe to re-run. |
 
 ## Dotfiles
 
