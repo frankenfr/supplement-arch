@@ -105,7 +105,7 @@ Then `dotfiles-setup.sh` and `install-tpm.sh`:
 - Anyone else using these dotfiles should change the name, email and signing key in `git/.gitconfig`, or leave `git` out of `PACKAGES`. Commits are GPG-signed, so they fail on a machine without the key.
 - `~/.gnupg` is created with mode `700` before stowing, so gpg doesn't complain about unsafe permissions.
 - Existing files that would conflict (for example the default `~/.config/fish/config.fish` that CachyOS ships) are moved to a timestamped folder under `~/dotfiles-backup/` instead of being overwritten.
-- The pre-commit hook of the dotfiles repo (gitleaks) is activated with `git config core.hooksPath .githooks`.
+- The pre-commit hook of the dotfiles repo (gitleaks) is activated with `git config core.hooksPath .githooks`. The script also turns it on for this repo and, through `~/.config/git/my-projects.inc`, for every repo in the folder that `git/.gitconfig` includes that file for.
 
 To use your own dotfiles, change `REPO_URL` and `PACKAGES` at the top of `dotfiles-setup.sh`.
 

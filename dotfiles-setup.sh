@@ -3,6 +3,7 @@ set -euo pipefail
 
 REPO_URL="https://github.com/frankenfr/dotfiles"
 REPO_DIR="$HOME/dotfiles"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PACKAGES=(fish zsh git nvim tmux gnupg fontconfig ghostty alacritty starship yazi asciinema)
 command -v stow &>/dev/null || { echo "Install stow first"; exit 1; }
 
@@ -45,5 +46,16 @@ for pkg in "${PACKAGES[@]}"; do
 done
 
 git config core.hooksPath .githooks
+
+# Use the same gitleaks hook in other repos, since git doesn't share hooks:
+# everything under my-projects/ (included by git/.gitconfig) and this repo
+if [ -x "$REPO_DIR/.githooks/pre-commit" ]; then
+  mkdir -p "$HOME/.config/git"
+  git config --file "$HOME/.config/git/my-projects.inc" core.hooksPath "$REPO_DIR/.githooks"
+  if [ -e "$SCRIPT_DIR/.git" ]; then
+    git -C "$SCRIPT_DIR" config core.hooksPath "$REPO_DIR/.githooks"
+  fi
+  echo "gitleaks pre-commit hook enabled"
+fi
 
 echo -e '\e[33mDotfiles linked. Start a new fish session: exec fish\e[0m'
